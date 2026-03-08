@@ -1,0 +1,73 @@
+version: "3.8"
+
+services:
+  # Open WebUI - Chat Interface
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: litaclaw-webui
+    restart: unless-stopped
+    ports:
+      - "3000:8080"
+    environment:
+      # OpenAI-compatible API endpoint
+      - OPENAI_API_BASE_URL=${OPENAI_API_BASE_URL:-https://api.openai.com/v1}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-sk-xxx}
+      
+      # Database
+      - DATABASE_URL=sqlite:///app/backend/data/webui.db
+      
+      # Security
+      - SECRET_KEY=${SECRET_KEY:-your-secret-key-change-this}
+      - WEBUI_SECRET_KEY=${WEBUI_SECRET_KEY:-your-webui-secret-key}
+      
+      # Features
+      - ENABLE_SIGNUP=true
+      - ENABLE_LOGIN_FORM=true
+      - DEFAULT_USER_ROLE=user
+      
+      # Model Configuration
+      - DEFAULT_MODEL=${DEFAULT_MODEL:-gpt-4o-mini}
+      - MODEL_CONFIG=/app/backend/data/model_config.json
+      
+      # UI Customization
+      - WEBUI_NAME=Lita Assistant
+      - WEBUI_URL=http://localhost:3000
+      
+      # Logging
+      - LOG_LEVEL=INFO
+      
+    volumes:
+      - open-webui-data:/app/backend/data
+      - ./config:/app/backend/data/config:ro
+      
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 1G
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+
+  # Optional: Ollama for local models
+  # ollama:
+  #   image: ollama/ollama:latest
+  #   container_name: litaclaw-ollama
+  #   restart: unless-stopped
+  #   ports:
+  #     - "11434:11434"
+  #   volumes:
+  #     - ollama-data:/root/.ollama
+  #   deploy:
+  #     resources:
+  #       limits:
+  #         cpus: '4'
+  #         memory: 8G
+
+volumes:
+  open-webui-data:
+  # ollama-data:
+
+networks:
+  default:
+    name: litaclaw-network

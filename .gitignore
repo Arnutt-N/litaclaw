@@ -1,0 +1,27 @@
+# Environment
+.env
+
+# Data
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+logs/
+
+# SSL
+ssl/*.pem
+ssl/*.key
+ssl/*.crt
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo

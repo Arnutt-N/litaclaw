@@ -1,0 +1,106 @@
+{
+  "models": [
+    {
+      "id": "qwen-turbo",
+      "name": "Qwen Turbo",
+      "provider": "qwen",
+      "owned_by": "alibaba",
+      "description": "Fast and efficient model for general tasks",
+      "capabilities": {
+        "vision": false,
+        "function_calling": true,
+        "streaming": true
+      },
+      "pricing": {
+        "prompt": 0.0003,
+        "completion": 0.0006
+      }
+    },
+    {
+      "id": "qwen-plus",
+      "name": "Qwen Plus",
+      "provider": "qwen",
+      "owned_by": "alibaba",
+      "description": "Balanced model with good performance",
+      "capabilities": {
+        "vision": false,
+        "function_calling": true,
+        "streaming": true
+      }
+    },
+    {
+      "id": "qwen-max",
+      "name": "Qwen Max",
+      "provider": "qwen",
+      "owned_by": "alibaba",
+      "description": "Most capable model for complex tasks",
+      "capabilities": {
+        "vision": false,
+        "function_calling": true,
+        "streaming": true
+      }
+    },
+    {
+      "id": "glm-4-flash",
+      "name": "GLM-4 Flash",
+      "provider": "zhipu",
+      "owned_by": "zhipu-ai",
+      "description": "Fast Chinese-English bilingual model",
+      "capabilities": {
+        "vision": false,
+        "function_calling": true,
+        "streaming": true
+      }
+    },
+    {
+      "id": "gpt-4o-mini",
+      "name": "GPT-4o Mini",
+      "provider": "openai",
+      "owned_by": "openai",
+      "description": "Affordable and intelligent small model",
+      "capabilities": {
+        "vision": true,
+        "function_calling": true,
+        "streaming": true
+      }
+    },
+    {
+      "id": "gpt-4o",
+      "name": "GPT-4o",
+      "provider": "openai",
+      "owned_by": "openai",
+      "description": "Most advanced multimodal model",
+      "capabilities": {
+        "vision": true,
+        "function_calling": true,
+        "streaming": true
+      }
+    },
+    {
+      "id": "deepseek-chat",
+      "name": "DeepSeek Chat",
+      "provider": "deepseek",
+      "owned_by": "deepseek",
+      "description": "Strong reasoning capabilities",
+      "capabilities": {
+        "vision": false,
+        "function_calling": true,
+        "streaming": true
+      }
+    },
+    {
+      "id": "moonshot-v1-8k",
+      "name": "Kimi (Moonshot)",
+      "provider": "moonshot",
+      "owned_by": "moonshot",
+      "description": "Long context Chinese model",
+      "capabilities": {
+        "vision": false,
+        "function_calling": true,
+        "streaming": true
+      }
+    }
+  ],
+  "default_model": "qwen-turbo",
+  "suggested_models": ["qwen-turbo", "glm-4-flash", "gpt-4o-mini"]
+}
